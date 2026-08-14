@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roma Pneus | Especialistas em Troca de Óleo e Filtro</title>
+    <!-- Google Fonts adaptado para a tipografia da marca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,800;1,900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- BLOCO: ESTILOS CSS GLOBAIS -->
+    <style>
+        /* --- ESTILOS GLOBAIS E VARIÁVEIS --- */
+        :root {
+            --primary-red: #cc0000; 
+            --dark-bg: #0d0d0d;     
+            /* Novas Cores Oficiais Goodyear */
+            --roma-blue: #0B1D45; 
+            --yellow-accent: #FBBD00;
+            
+            --light-bg: #f8f9fa;    
+            --white: #ffffff;
+            --text-dark: #212529;
+            --text-light: #666666;
+            --wpp-green: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { background-color: var(--light-bg); color: var(--text-dark); line-height: 1.5; overflow-x: hidden; width: 100%;}
+
+        /* --- ANIMAÇÕES GLOBAIS --- */
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.5s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- BOTÕES GLOBAIS --- */
+        .btn-hero {
+            background-color: var(--wpp-green); 
+            color: var(--white);
+            padding: 16px 45px; 
+            border-radius: 50px; 
+            text-decoration: none;
+            font-weight: 800; 
+            font-size: 18px; 
+            text-transform: uppercase; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3); 
+            border: none; 
+            width: auto; 
+            max-width: 100%; 
+        }
+        .btn-hero:hover { 
+            background-color: #1ebe57; 
+            transform: translateY(-3px); 
+            box-shadow: 0 12px 20px rgba(37, 211, 102, 0.5); 
+        }
+
+        /* Setas Mobile (Apenas Serviços, Diferenciais e agora Hero Section) */
+        .lp-mobile-arrow {
+            display: none; 
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--yellow-accent);
+            color: var(--roma-blue);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        /* Setas Fixas Desktop/Mobile (Lojas) */
+        .stores-nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--yellow-accent);
+            color: var(--roma-blue);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .stores-nav-arrow:hover { background-color: var(--roma-blue); color: var(--yellow-accent); }
+        .stores-left-arrow { left: 0; }
+        .stores-right-arrow { right: 0; }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background-color: var(--white); 
+            padding: 8px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 4px solid var(--primary-red);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            height: 85px;
+        }
+        .header-logos { display: flex; align-items: center; gap: 20px; }
+        .roma-logo { width: 140px; height: 60px; object-fit: contain; }
+        .goodyear-header-logo { height: 50px; object-fit: contain; }
+        .btn-whatsapp {
+            background-color: var(--wpp-green); color: var(--white);
+            padding: 10px 20px; border-radius: 50px; text-decoration: none;
+            font-weight: 700; font-size: 14px; transition: 0.3s;
+            display: flex; align-items: center; gap: 8px; text-transform: uppercase;
+        }
+        .btn-whatsapp:hover { background-color: #1ebe57; transform: scale(1.05); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(13,13,13,0.95) 0%, rgba(204,0,0,0.7) 100%), 
+                        url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&q=80&w=1920') center/cover;
+            min-height: calc(100vh - 85px);
+            display: flex; align-items: center; padding: 20px 5%; position: relative;
+        }
+        .lp-hero-wrapper {
+            width: 100%; max-width: 1200px; margin: 0 auto; position: relative;
+        }
+        .hero-container { 
+            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; 
+        }
+        .hero-left {
+            background-color: rgba(255, 255, 255, 0.97); padding: 40px; border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3); border-top: 5px solid var(--primary-red); height: fit-content; 
+        }
+        .hero-left h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.1; margin-bottom: 15px; text-transform: uppercase; text-align: left; color: var(--dark-bg); }
+        .hero-left h1 span { color: var(--primary-red); display: inline-block;}
+        .hero-left > p { font-size: 17px; margin-bottom: 25px; color: var(--text-light); text-align: left; }
+        
+        /* CORREÇÃO DO ALINHAMENTO DO BOTÃO NO DESKTOP */
+        .hero-cta-btn-desktop { width: 100%; display: flex; justify-content: center; }
+        .hero-cta-btn-mobile { display: none; }
+
+        .hero-right { display: flex; justify-content: center; align-items: center; height: 100%; position: relative;}
+        .hero-right::before {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 350px; height: 350px; background: radial-gradient(circle, rgba(204,0,0,0.4) 0%, rgba(0,0,0,0) 70%); z-index: 0;
+        }
+        .hero-right img { width: 100%; height: auto; max-height: 75vh; object-fit: contain; object-position: center; filter: drop-shadow(0px 20px 30px rgba(0,0,0,0.6)); position: relative; z-index: 1; }
+
+        /* --- SEÇÃO INFORMATIVA --- */
+        .info-section { 
+            padding: 60px 5%; background: linear-gradient(to right, #0a0a0a, #1a1a1a); 
+            text-align: center; border-top: 3px solid var(--primary-red);
+        }
+        .info-section .section-header { margin-bottom: 40px; }
+        .info-section .section-header h2 { font-size: clamp(26px, 3vw, 34px); color: var(--white); text-transform: uppercase;}
+        .info-section .section-header h2 span { color: var(--primary-red); }
+        .info-section .section-header p { font-size: 16px; color: #cccccc; margin-top: 10px; max-width: 700px; margin-inline: auto; }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .info-card { 
+            background-color: var(--white); padding: 30px 25px; border-radius: 12px; 
+            border-top: 4px solid var(--primary-red); box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+            text-align: left; transition: 0.3s; 
+        }
+        .info-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(204,0,0,0.3); }
+        .info-card i { font-size: 35px; color: var(--primary-red); margin-bottom: 15px; }
+        .info-card h4 { font-size: 18px; margin-bottom: 10px; text-transform: uppercase; color: var(--dark-bg); }
+        .info-card p { font-size: 14px; color: #555; line-height: 1.5; }
+
+        /* --- SEÇÃO DE SERVIÇOS --- */
+        .services-section { 
+            padding: 80px 5%; 
+            background: linear-gradient(rgba(26,26,26,0.96), rgba(26,26,26,0.96)), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=1920') center/cover fixed; 
+            text-align: center; 
+        }
+        .services-section .section-title { margin-bottom: 50px; }
+        .services-section .section-title h2 { font-size: clamp(26px, 3vw, 36px); text-transform: uppercase; color: var(--white); }
+        .services-section .section-title h2 span { color: var(--primary-red); }
+        .services-section .section-title p { font-size: 18px; color: #cccccc; margin-top: 10px; }
+        
+        .lp-services-wrapper { position: relative; max-width: 1200px; margin: 0 auto;}
+        
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        
+        .service-card { display: flex; flex-direction: column; align-items: center; position: relative; transition: transform 0.3s ease; width: 100%;}
+        .service-card:hover { transform: translateY(-5px); }
+        
+        .service-img-container { width: 100%; height: 160px; background-color: #f4f6f8; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); overflow: hidden; display: flex; align-items: center; justify-content: center;}
+        .service-img { width: 100%; height: 100%; object-fit: cover; }
+        .service-img-contain { width: 90%; height: 90%; object-fit: contain; }
+        
+        .service-text-box {
+            background-color: #111; color: var(--white); width: 90%; padding: 15px 10px;
+            border-radius: 8px; margin-top: -25px; position: relative; z-index: 2;
+            box-shadow: 4px 4px 0px var(--primary-red); text-align: center;
+            display: flex; flex-direction: column; justify-content: center; min-height: 100px; transition: 0.3s ease;
+        }
+        .service-card:hover .service-text-box { box-shadow: 6px 6px 0px var(--primary-red); background-color: #000;}
+        .service-text-box h4 { font-size: 14px; margin-bottom: 5px; color: var(--white); text-transform: uppercase; }
+        .service-text-box p { font-size: 12px; color: #aaa; line-height: 1.3; }
+        
+        .services-cta-container { display: flex; justify-content: center; margin-top: 50px; }
+
+        /* --- SEÇÃO COMENTÁRIOS DO GOOGLE --- */
+        .reviews-section { background-color: var(--primary-red); padding: 80px 5%; position: relative; overflow: hidden; }
+        .reviews-title { text-align: center; color: var(--white); margin-bottom: 50px; font-size: clamp(26px, 3vw, 34px); text-transform: uppercase; font-style: italic; font-weight: 900;}
+        .reviews-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap;}
+        
+        .google-badge-container { display: flex; flex-direction: column; align-items: center; justify-content: center; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.3)); position: relative; }
+        .badge-wrapper { position: relative; width: 220px; height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 35px; }
+        .badge-bg-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .badge-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .badge-content img { width: 35px; margin-bottom: 10px; }
+        .shield-stars { color: #FABC05; font-size: 24px; letter-spacing: 2px; margin-bottom: 10px; line-height: 1;}
+        .shield-text { font-size: 18px; font-weight: 800; color: #000; line-height: 1.2;}
+        .shield-score { font-size: 80px; font-weight: 900; color: #FABC05; line-height: 1; margin: 5px 0; letter-spacing: -2px;}
+        .google-bottom-text { text-align: center; color: white; margin-top: 15px; }
+        .top-line { display: flex; align-items: baseline; justify-content: center; gap: 8px; line-height: 0.8; margin-bottom: 5px;}
+        .small-plus { font-size: 32px; font-weight: 400; }
+        .big-8k { font-size: 85px; font-weight: 900; letter-spacing: -3px; }
+        .avaliacoes-text { font-size: 28px; font-weight: 400; display: block; }
+
+        .reviews-carousel-wrapper { flex: 1; position: relative; overflow: hidden; padding: 10px 0; width: 100%; display: flex; align-items: center; justify-content: center;}
+        .reviews-track { display: flex; gap: 20px; transition: transform 0.5s ease; scroll-behavior: smooth; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; width: 100%; padding-bottom: 15px; margin: 0 auto;}
+        .reviews-track::-webkit-scrollbar { display: none; }
+        
+        .review-card { background-color: #ffffff; border-radius: 12px; width: 320px; height: 380px; flex: 0 0 320px; padding: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; overflow: hidden; scroll-snap-align: center; }
+        .review-img { width: 100%; height: 100%; object-fit: contain; } 
+
+        .rev-btn { background-color: var(--white); border: 1px solid #ddd; color: var(--dark-bg); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; transition: 0.3s; z-index: 10; position: absolute; top: 50%; transform: translateY(-50%); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .rev-btn:hover { background-color: var(--yellow-accent); color: var(--roma-blue); border-color: var(--yellow-accent);}
+        .rev-prev { left: 10px; }
+        .rev-next { right: 10px; }
+
+        /* --- SEÇÃO DIFERENCIAIS --- */
+        .diferenciais { 
+            padding: 80px 5%; 
+            background-color: var(--roma-blue);
+            text-align: center; 
+            border-top: 5px solid var(--yellow-accent);
+            overflow: hidden;
+        }
+        .diferenciais .section-title { margin-bottom: 60px; }
+        .diferenciais .section-title h1 { font-size: clamp(26px, 3vw, 36px); color: var(--white); text-transform: uppercase; font-style: italic;}
+        .diferenciais .section-title h1 span { color: var(--yellow-accent); }
+
+        .lp-diferenciais-wrapper { position: relative; max-width: 1200px; margin: 0 auto; }
+
+        .diferenciais-linha { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; width: 100%; position: relative; }
+        
+        .diferenciais-linha::before { 
+            content: ''; position: absolute; top: 55px; left: 5%; right: 5%; height: 5px; 
+            background-color: var(--white); z-index: 1; border: 1px solid rgba(0,0,0,0.1);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+        }
+        
+        .diferencial-item { flex: 1; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative;}
+        
+        .dif-icon-container { 
+            background-color: var(--white); width: 120px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            border-radius: 50%; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.5); 
+            border: 4px solid var(--yellow-accent); position: relative; flex-shrink: 0; overflow: hidden;
+        }
+        .dif-icon-container i { font-size: 45px; color: var(--roma-blue); } 
+        
+        .dif-img-contain { width: 135%; height: 140%; object-fit: contain; background-color: #ffffff; padding: 10px;}
+        
+        .diferencial-item h3 { font-size: 16px; color: var(--white); font-weight: 800; max-width: 190px; margin: 0 auto 8px; text-shadow: 1px 1px 3px rgba(0,0,0,0.3);}
+        .diferencial-item p { font-size: 13px; color: #d1d5db; font-weight: 400; line-height: 1.4; max-width: 190px; margin: 0 auto; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+
+        /* --- NOSSAS 13 LOJAS --- */
+        .lp-stores-section { background-color: #ffffff; padding: 80px 0; overflow: hidden; }
+        .lp-stores-title { text-align: center; color: var(--roma-blue); font-size: clamp(26px, 3vw, 34px); font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+        .lp-stores-subtitle { text-align: center; color: var(--text-light); font-size: 16px; margin-bottom: 40px; padding: 0 20px;}
+
+        .lp-stores-wrapper { position: relative; max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+        
+        .lp-stores-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 15px; }
+        .lp-stores-track::-webkit-scrollbar { display: none; }
+
+        .lp-store-card { flex: 0 0 280px; scroll-snap-align: start; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .lp-store-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        
+        .lp-store-info { padding: 15px; text-align: center; background-color: var(--roma-blue); color: var(--white);}
+        .lp-store-info h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--yellow-accent);}
+
+        /* --- CTA FINAL E FOOTER (CLEAN) --- */
+        .cta-bottom { background: linear-gradient(to right, #cc0000, #a30000); color: var(--white); padding: 60px 5%; text-align: center; }
+        .cta-bottom h2 { font-size: clamp(24px, 3vw, 30px); text-transform: uppercase; margin-bottom: 15px; font-style: italic; font-weight: 900;}
+        .cta-bottom p { font-size: 18px; margin-bottom: 30px; font-weight: 600; }
+        
+        footer { background-color: var(--white); color: var(--text-dark); padding: 40px 5% 20px; font-family: 'Open Sans', sans-serif; border-top: 1px solid #ddd; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-left { flex: 1; min-width: 300px; max-width: 500px; }
+        .footer-logo { width: 160px; margin-bottom: 15px; object-fit: contain; }
+        .footer-left p { font-size: 14px; color: #555; line-height: 1.5; text-align: justify; font-weight: 400;}
+        .footer-right { flex: 1; min-width: 300px; display: flex; flex-direction: column; align-items: flex-end; gap: 15px; }
+        .footer-contact-item { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text-dark); font-size: 15px; font-weight: 600; transition: 0.3s; }
+        .footer-contact-item:hover { transform: translateX(-5px); color: var(--primary-red); }
+        .footer-icon-wrapper { font-size: 24px; width: 30px; text-align: center; }
+        .icon-phone { color: #d32f2f; } .icon-whatsapp { color: var(--wpp-green); }
+        .icon-instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .footer-bottom { text-align: center; margin-top: 30px; padding-top: 15px; border-top: 1px solid #eee; font-size: 12px; color: #888; }
+
+        /* --- RESPONSIVIDADE (MOBILE-FIRST) --- */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .reviews-container { flex-direction: column; text-align: center; gap: 40px;}
+        }
+        @media (max-width: 992px) {
+            .hero { min-height: auto; padding: 40px 5%; }
+            
+            /* HERO CARROSSEL MOBILE - AJUSTADO E ALINHADO PARA CABER O OLEO E NÃO CORTAR */
+            .hero-container { 
+                display: flex; flex-wrap: nowrap; overflow-x: auto; 
+                scroll-snap-type: x mandatory; scrollbar-width: none; 
+            }
+            .hero-container::-webkit-scrollbar { display: none; }
+            .hero-left { flex: 0 0 100%; scroll-snap-align: center; padding: 30px 20px; width: 100%;}
+            
+            /* Correção da Imagem no Mobile */
+            .hero-right { 
+                flex: 0 0 100%; 
+                scroll-snap-align: center; 
+                display: flex !important; 
+                height: 300px; 
+                margin-top: 20px; 
+                align-items: center;
+                justify-content: center;
+                padding: 0 50px; 
+            }
+            .hero-right img { 
+                height: 100%; 
+                max-height: 280px; 
+                width: auto; 
+                max-width: 100%; 
+                object-fit: contain; 
+            }
+            
+            /* CORREÇÃO APLICADA AQUI TAMBÉM */
+            .hero-cta-btn-desktop { display: none !important; }
+            .hero-cta-btn-mobile { display: flex !important; margin-top: 20px; justify-content: center; width: 100%;}
+
+            .header-logos { gap: 15px; }
+            .roma-logo { height: 50px; }
+            .goodyear-header-logo { height: 35px; }
+            .hero-left h1 { text-align: center; }
+            .hero-left > p { text-align: center;}
+            .footer-container { flex-direction: column; text-align: center; }
+            .footer-left p { text-align: center; }
+            .footer-right { align-items: center; }
+            .footer-contact-item:hover { transform: translateY(-5px); }
+        }
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; height: auto; padding-bottom: 10px;}
+            
+            /* Ativando Setas Mobile Universais */
+            .lp-mobile-arrow, .rev-btn, .stores-nav-arrow {
+                display: flex !important;
+                width: 36px; height: 36px; font-size: 16px;
+                background-color: var(--yellow-accent); color: var(--roma-blue);
+                border-radius: 50%; position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; border: none;
+            }
+            .lp-mobile-arrow.left, .rev-prev, .stores-left-arrow { left: 5px; }
+            .lp-mobile-arrow.right, .rev-next, .stores-right-arrow { right: 5px; }
+
+            /* Grid de Serviços */
+            .services-grid { 
+                display: flex; flex-wrap: nowrap; overflow-x: auto; 
+                scroll-snap-type: x mandatory; scrollbar-width: none; 
+                padding: 10px 20px 40px 20px; gap: 20px; justify-content: flex-start;
+            }
+            .services-grid::-webkit-scrollbar { display: none; }
+            .service-card { width: 280px; flex: 0 0 280px; scroll-snap-align: center; }
+            .lp-services-wrapper { padding: 0; }
+
+            /* Avaliações Mobile */
+            .reviews-track { padding: 10px 20px 40px 20px; justify-content: flex-start;}
+            .review-card { min-width: 280px; width: 280px; height: 360px;} 
+
+            /* Diferenciais */
+            .diferenciais-linha { 
+                display: flex; flex-wrap: nowrap; overflow-x: auto; 
+                scroll-snap-type: x mandatory; scrollbar-width: none; 
+                padding: 10px 20px 40px 20px; gap: 20px; justify-content: flex-start;
+            }
+            .diferenciais-linha::-webkit-scrollbar { display: none; }
+            .diferenciais-linha::before { display: none; } 
+            .diferencial-item { flex: 0 0 260px; scroll-snap-align: center; }
+
+            /* Lojas Mobile */
+            .lp-stores-wrapper { padding: 0; }
+            .lp-stores-track { padding: 10px 20px 20px 20px; justify-content: flex-start;}
+            .lp-store-card { flex: 0 0 85%; scroll-snap-align: center;}
+        }
+    </style>
+    <!-- /BLOCO: ESTILOS CSS GLOBAIS -->
+</head>
+<body>
+
+    <!-- BLOCO: HEADER -->
+    <header>
+        <div class="header-logos">
+            <a href="#">
+                <img src="logo-red.png" alt="Roma Pneus" class="roma-logo">
+            </a>
+            <a href="#">
+                <img src="GOODYEAR 02.png" alt="Goodyear Revendedor Oficial" class="goodyear-header-logo">
+            </a>
+        </div>
+        <a href="https://wa.me/5511950552213" target="_blank" class="btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> (11) 95055-2213
+        </a>
+    </header>
+    <!-- /BLOCO: HEADER -->
+
+    <!-- BLOCO: HERO SECTION (CARROSSEL MOBILE) -->
+    <section class="hero">
+        <div class="lp-hero-wrapper reveal">
+            <button class="lp-mobile-arrow left" id="btn-hero-left">❮</button>
+            
+            <div class="hero-container" id="track-hero">
+                <!-- Slide 1: Texto -->
+                <div class="hero-left">
+                    <h1>A vida útil do seu motor <br><span>em nossas mãos.</span></h1>
+                    <p>Trabalhamos com as melhores marcas do mercado para garantir lubrificação perfeita, controle de temperatura e máxima performance para o seu veículo. Não espere a luz do painel acender!</p>
+                    <a href="https://wa.me/5511950552213?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20troca%20de%20óleo." target="_blank" class="btn-hero hero-cta-btn-desktop">
+                        <i class="fab fa-whatsapp"></i> Consultar Especialista
+                    </a>
+                </div>
+                
+                <!-- Slide 2: Imagem do Produto (Alinhado e Conteúdo Preservado no Mobile) -->
+                <div class="hero-right">
+                    <img src="oleo01.png" alt="Óleo Motor Havoline">
+                </div>
+            </div>
+            
+            <button class="lp-mobile-arrow right" id="btn-hero-right">❯</button>
+            
+            <!-- Botão fixo no mobile abaixo do carrossel -->
+            <a href="https://wa.me/5511950552213?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20troca%20de%20óleo." target="_blank" class="btn-hero hero-cta-btn-mobile">
+                <i class="fab fa-whatsapp"></i> Consultar Especialista
+            </a>
+        </div>
+    </section>
+    <!-- /BLOCO: HERO SECTION -->
+
+    <!-- BLOCO: INFO SECTION (POR QUE MANUTENÇÃO) -->
+    <section class="info-section reveal">
+        <div class="section-header">
+            <h2>Por que a manutenção <span>é essencial?</span></h2>
+            <p>A troca de óleo e filtro no prazo correto é o investimento mais barato para evitar consertos caros no futuro.</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-oil-can"></i>
+                <h4>Lubrificação e Atrito</h4>
+                <p>O óleo novo cria uma película protetora que reduz o atrito entre as peças metálicas do motor, prevenindo o desgaste prematuro e garantindo um funcionamento suave.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-temperature-low"></i>
+                <h4>Controle de Temperatura</h4>
+                <p>Além de lubrificar, o óleo é responsável por absorver e dissipar grande parte do calor gerado pela combustão, evitando o superaquecimento do seu motor.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-filter"></i>
+                <h4>A Importância do Filtro</h4>
+                <p>Não adianta colocar óleo limpo se o filtro estiver sujo. O filtro retém impurezas e partículas metálicas. Trocá-lo junto com o óleo garante a pureza total do sistema.</p>
+            </div>
+        </div>
+    </section>
+    <!-- /BLOCO: INFO SECTION -->
+
+    <!-- BLOCO: SERVIÇOS -->
+    <section class="services-section reveal">
+        <div class="section-title">
+            <h2>Nossos <span>Serviços</span></h2>
+            <p>Diagnóstico preciso e mão de obra qualificada. Só trocamos o que é realmente necessário.</p>
+        </div>
+        
+        <div class="lp-services-wrapper">
+            <button class="lp-mobile-arrow left" id="btn-srv-left">❮</button>
+
+            <!-- GRADE DE 8 SERVIÇOS (4 EM CIMA, 4 EMBAIXO) -->
+            <div class="services-grid" id="track-srv">
+                
+                <div class="service-card">
+                    <div class="service-img-container">
+                        <img src="https://img.odcdn.com.br/wp-content/uploads/2023/11/shutterstock_2340377479.jpg" alt="Revisão Completa" class="service-img">
+                    </div>
+                    <div class="service-text-box">
+                        <h4>Revisão Gratuita</h4>
+                        <p>Checklist preventivo de segurança gratuito nas nossas lojas.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img-container">
+                        <img src="https://jacar.com.br/wp-content/uploads/2022/02/SISTEMA-DE-FREIOS.jpg" alt="Sistema de Freios" class="service-img">
+                    </div>
+                    <div class="service-text-box">
+                        <h4>Sistema de freios</h4>
+                        <p>Troca de pastilhas de freio. Troca de discos.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img-container">
+                        <img src="https://cdn.dealerspace.ai/bamaq/suspensao-automotiva.jpg" alt="Sistema de suspensão" class="service-img">
+                    </div>
+                    <div class="service-text-box">
+                        <h4>Sistema de suspensão</h4>
+                        <p>Troca de amortecedores. Alinhamento e Balanceamento.</p>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img-container">
+                        <img src="https://quatrorodas.abril.com.br/wp-content/uploads/2018/12/MKIV8963cc.psd_-e1560450279201.jpg?crop=1&resize=1212,909" alt="Alinhamento e Balanceamento" class="service-img">
+                    </div>
+                    <div class="service-text-box">
+                        <h4>Alinhamento / Balanceamento</h4>
+                        <p>Alinhamento traseiro e dianteiro para maior precisão.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img-container">
+                        <img src="https://www.ecompletocdn.com.br/i/fp/2004/999936_1_1673467185.jpg" alt="Troca de óleo" class="service-img">
+                    </div>
+                    <div class="service-text-box">
+                        <h4>Troca de óleo</h4>
+                        <p>Troca de óleo de motor, filtro de óleo e combustível.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img-container">
+                        <img src="https://img.magnific.com/fotos-gratis/somente-maos-mecanico-segurando-um-pneu-na-oficina-substituicao-de-pneus-de-inverno-e-verao_146671-16784.jpg?semt=ais_hybrid&w=740&q=80" alt="Pneus Goodyear" class="service-img-contain" style="background-color: #ffffff;">
+                    </div>
+                    <div class="service-text-box">
+                        <h4>Pneus Goodyear</h4>
+                        <p>Somos Revendedor Oficial Goodyear. As melhores marcas para você.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img-container">
+                        <img src="https://blog.nakata.com.br/storage/uploads/2023/06/post_thumbnail-6279b4695276e8a1ac5e59aab117043b.jpeg" alt="Bandeja de Suspensão" class="service-img">
+                    </div>
+                    <div class="service-text-box">
+                        <h4>Bandeja de Suspensão</h4>
+                        <p>Substituição de buchas e eliminação de ruídos incômodos.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img-container">
+                        <img src="https://blog.simplusbr.com/wp-content/uploads/2021/09/lista-de-servicos-automotivos.jpg" alt="Mais de 30 Serviços" class="service-img">
+                    </div>
+                    <div class="service-text-box">
+                        <h4>+ DE 30 SERVIÇOS</h4>
+                        <p>Do ar-condicionado à injeção eletrônica, check-up completo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="lp-mobile-arrow right" id="btn-srv-right">❯</button>
+        </div>
+
+        <div class="services-cta-container">
+            <a href="https://wa.me/5511950552213?text=Olá,%20gostaria%20de%20fazer%20um%20orçamento%20de%20serviços." target="_blank" class="btn-hero">
+                <i class="fab fa-whatsapp"></i> Orçamento pelo WhatsApp
+            </a>
+        </div>
+    </section>
+    <!-- /BLOCO: SERVIÇOS -->
+
+    <!-- BLOCO: AVALIAÇÕES GOOGLE -->
+    <section class="reviews-section reveal">
+        <h2 class="reviews-title">Referência Comprovada pelos nossos Clientes</h2>
+        
+        <div class="reviews-container">
+            <div class="google-badge-container">
+                <div class="badge-wrapper">
+                    <svg class="badge-bg-svg" viewBox="0 0 220 280" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 16C0 7.16344 7.16344 0 16 0H204C212.837 0 220 7.16344 220 16V240L110 280L0 240V16Z" fill="white"/>
+                        <path d="M8 16C8 11.5817 11.5817 8 16 8H204C208.418 8 212 11.5817 212 16V236L110 273L8 236V16Z" stroke="#E8E8E8" stroke-width="4"/>
+                    </svg>
+                    <div class="badge-content">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo">
+                        <div class="shield-stars">★★★★★</div>
+                        <div class="shield-text">Somos nota</div>
+                        <div class="shield-score">4.8</div>
+                        <div class="shield-text">no Google</div>
+                    </div>
+                </div>
+                <div class="google-bottom-text">
+                    <div class="top-line">
+                        <span class="small-plus">+ de</span>
+                        <span class="big-8k">8mil</span>
+                    </div>
+                    <span class="avaliacoes-text">Avaliações</span>
+                </div>
+            </div>
+
+            <div class="reviews-carousel-wrapper">
+                <button class="rev-btn rev-prev" id="btnRevPrev"><i class="fas fa-chevron-left"></i></button>
+                
+                <div class="reviews-track" id="revTrack">
+                    <div class="review-card"><img src="comentario01.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario02.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario03.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario04.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario05.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario06.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario07.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario08.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario09.jpg" alt="Avaliação" class="review-img"></div>
+                    <div class="review-card"><img src="comentario10.jpg" alt="Avaliação" class="review-img"></div>
+                </div>
+
+                <button class="rev-btn rev-next" id="btnRevNext"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+    <!-- /BLOCO: AVALIAÇÕES GOOGLE -->
+
+    <!-- BLOCO: DIFERENCIAIS -->
+    <section class="diferenciais reveal">
+        <div class="section-title">
+            <h1>Nossos <span>Diferenciais</span></h1>
+        </div>
+        
+        <div class="lp-diferenciais-wrapper">
+            <button class="lp-mobile-arrow left" id="btn-dif-left">❮</button>
+
+            <div class="diferenciais-linha" id="track-dif">
+                
+                <!-- Medalha 1 -->
+                <div class="diferencial-item">
+                    <div class="dif-icon-container">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Mais de 50 anos de tradição.</h3>
+                    <p>Experiência que transmite confiança em cada atendimento.</p>
+                </div>
+                
+                <!-- Medalha 2 -->
+                <div class="diferencial-item">
+                    <div class="dif-icon-container">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>13 unidades para atender você!</h3>
+                    <p>Sempre uma Roma Pneus perto do seu caminho.</p>
+                </div>
+                
+                <!-- Medalha 3 -->
+                <div class="diferencial-item">
+                    <div class="dif-icon-container" style="padding: 0;">
+                        <img src="SELO REVENDEDOR OFICIAL GOODYEAR.png" alt="Goodyear Revenda Oficial" class="dif-img-contain" style="border-radius: 50%;">
+                    </div>
+                    <h3>Revendedora Oficial Goodyear!</h3>
+                    <p>Tecnologia, segurança e as melhores marcas de pneus.</p>
+                </div>
+                
+                <!-- Medalha 4 -->
+                <div class="diferencial-item">
+                    <div class="dif-icon-container">
+                        <i class="fas fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3>Tudo para o seu carro.</h3>
+                    <p>Serviços automotivos completos com profissionais especializados.</p>
+                </div>
+
+                <!-- Medalha 5 -->
+                <div class="diferencial-item">
+                    <div class="dif-icon-container" style="padding: 5px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo" style="width: 25px; height: auto; margin-bottom: 2px;">
+                        <div style="color: var(--yellow-accent); font-size: 11px; letter-spacing: 1px;">★★★★★</div>
+                        <div style="font-size: 22px; color: var(--yellow-accent); font-weight: 900; line-height: 1; margin-top: 1px;">4.8</div>
+                    </div>
+                    <h3>+ de 8Mil avaliações no Google.</h3>
+                    <p>Atendimento transparente, preço justo e qualidade que faz você voltar.</p>
+                </div>
+                
+            </div>
+
+            <button class="lp-mobile-arrow right" id="btn-dif-right">❯</button>
+        </div>
+    </section>
+    <!-- /BLOCO: DIFERENCIAIS -->
+
+    <!-- BLOCO: NOSSAS 13 LOJAS -->
+    <section class="lp-stores-section reveal">
+        <h2 class="lp-stores-title">Nossas 13 Lojas em São Paulo</h2>
+        <p class="lp-stores-subtitle">Estrutura de ponta para montagem e serviços automotivos pesados e leves.</p>
+        
+        <div class="lp-stores-wrapper">
+            <button class="stores-nav-arrow stores-left-arrow" id="btn-stores-left">❮</button>
+            
+            <div class="lp-stores-track" id="track-stores">
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Patriarca.webp" alt="Loja Patriarca"><div class="lp-store-info"><h4>Roma Pneus - Patriarca</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Osasco.webp" alt="Loja Osasco"><div class="lp-store-info"><h4>Roma Pneus - Osasco</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Morumbi.webp" alt="Loja Morumbi"><div class="lp-store-info"><h4>Roma Pneus - Morumbi</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/site-img/20260224_111217.jpg.webp" alt="Loja Lapa"><div class="lp-store-info"><h4>Roma Pneus - Lapa</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Butant_.webp" alt="Loja Butantã"><div class="lp-store-info"><h4>Roma Pneus - Butantã</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Itaqua.webp" alt="Loja Itaqua"><div class="lp-store-info"><h4>Roma Pneus - Itaqua</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Aruj_.webp" alt="Loja Arujá"><div class="lp-store-info"><h4>Roma Pneus - Arujá</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Guarulhos.webp" alt="Loja Guarulhos"><div class="lp-store-info"><h4>Roma Pneus - Guarulhos</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Santana.webp" alt="Loja Santana"><div class="lp-store-info"><h4>Roma Pneus - Santana</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/fazendinha.webp" alt="Loja Fazendinha"><div class="lp-store-info"><h4>Roma Pneus - Fazendinha</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/site-img/WhatsApp_Image_2026-02-26_at_10.03.33.webp" alt="Loja São Miguel"><div class="lp-store-info"><h4>Roma Pneus - São Miguel</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/S_o_caetano.webp" alt="Loja São Caetano"><div class="lp-store-info"><h4>Roma Pneus - São Caetano</h4></div></div>
+                <div class="lp-store-card"><img src="https://romapneus.com.br/media/wysiwyg/Vila_Mariana.webp" alt="Loja Vila Mariana"><div class="lp-store-info"><h4>Roma Pneus - Vila Mariana</h4></div></div>
+            </div>
+            
+            <button class="stores-nav-arrow stores-right-arrow" id="btn-stores-right">❯</button>
+        </div>
+    </section>
+    <!-- /BLOCO: NOSSAS 13 LOJAS -->
+
+    <!-- BLOCO: CTA FINAL E FOOTER -->
+    <section class="cta-bottom reveal">
+        <h2>Está na hora de trocar o óleo?</h2>
+        <p>Fale agora com a nossa equipe. Temos o lubrificante exato para a especificação do seu veículo.</p>
+        <a href="https://wa.me/5511950552213?text=Olá!%20Preciso%20verificar%20o%20óleo%20e%20filtro%20do%20meu%20carro." target="_blank" class="btn-hero">
+            <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+        </a>
+    </section>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <img src="logo-red.png" alt="Roma Pneus" class="footer-logo">
+                <p>Há mais de 50 anos cuidando do seu veículo com qualidade e confiança. Somos referência em pneus, alinhamento, balanceamento, troca de óleo e serviços automotivos em São Paulo. Com 13 lojas estrategicamente localizadas, estamos sempre perto de você.</p>
+            </div>
+            <div class="footer-right">
+                <a href="tel:+551133763066" class="footer-contact-item">
+                    <div class="footer-icon-wrapper"><i class="fas fa-phone-alt icon-phone"></i></div>
+                    (11) 3376-3066
+                </a>
+                <a href="https://wa.me/5511950552213" target="_blank" class="footer-contact-item">
+                    <div class="footer-icon-wrapper"><i class="fab fa-whatsapp icon-whatsapp"></i></div>
+                    (11) 95055-2213
+                </a>
+                <a href="https://www.instagram.com/roma_pneus/" target="_blank" class="footer-contact-item">
+                    <div class="footer-icon-wrapper"><i class="fab fa-instagram icon-instagram"></i></div>
+                    Instagram
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Roma Pneus. Excelência e Honestidade em Serviços Automotivos.</p>
+        </div>
+    </footer>
+    <!-- /BLOCO: CTA FINAL E FOOTER -->
+
+    <!-- BLOCO: SCRIPTS (JS) GLOBAIS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // 1. Animação de Scroll Reveal
+            function reveal() {
+                var reveals = document.querySelectorAll(".reveal");
+                for (var i = 0; i < reveals.length; i++) {
+                    var windowHeight = window.innerHeight;
+                    var elementTop = reveals[i].getBoundingClientRect().top;
+                    if (elementTop < windowHeight - 100) { reveals[i].classList.add("active"); }
+                }
+            }
+            window.addEventListener("scroll", reveal);
+            reveal(); 
+
+            // 2. Lógica Unificada de Scroll Horizontal (Carrosséis)
+            function setupHorizontalNav(trackId, btnLeftId, btnRightId, scrollAmount) {
+                const track = document.getElementById(trackId);
+                const btnLeft = document.getElementById(btnLeftId);
+                const btnRight = document.getElementById(btnRightId);
+
+                if(track && btnLeft && btnRight) {
+                    btnLeft.addEventListener('click', function(e) {
+                        e.preventDefault(); 
+                        track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                    });
+                    btnRight.addEventListener('click', function(e) {
+                        e.preventDefault(); 
+                        track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                    });
+                }
+            }
+
+            // Ativando as setas após o DOM carregar
+            setTimeout(() => {
+                // Hero (Mobile)
+                setupHorizontalNav('track-hero', 'btn-hero-left', 'btn-hero-right', 300);
+                // Avaliações (Desktop/Mobile)
+                setupHorizontalNav('revTrack', 'btnRevPrev', 'btnRevNext', 337);
+                // Serviços (Mobile)
+                setupHorizontalNav('track-srv', 'btn-srv-left', 'btn-srv-right', 300);
+                // Diferenciais (Mobile)
+                setupHorizontalNav('track-dif', 'btn-dif-left', 'btn-dif-right', 280);
+                // Lojas (Desktop/Mobile)
+                setupHorizontalNav('track-stores', 'btn-stores-left', 'btn-stores-right', 300);
+            }, 300);
+        });
+    </script>
+    <!-- /BLOCO: SCRIPTS (JS) GLOBAIS -->
+
+</body>
+</html>
